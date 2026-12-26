@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-mission-950: #072c23;
+  --color-mission-900: #0a3c30;
+  --color-mission-800: #0b4f3f;
+  --color-mission-700: #0f6b55;
+  --color-mission-100: #ddf3ec;
+  --color-mission-50: #f0f9f5;
+
+  --color-hydro-700: #0369a1;
+  --color-hydro-600: #0284c7;
+  --color-hydro-500: #0ea5e9;
+  --color-hydro-100: #dff2fd;
+  --color-hydro-50: #f0f9ff;
+
+  --color-sun-500: #f59e0b;
+  --color-sun-400: #fbbf24;
+  --color-sun-100: #fef3c7;
+
+  --color-brick-600: #b83629;
+  --color-brick-500: #cf4334;
+  --color-brick-50: #fdf2f0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f6faf8;
+    color: #0b201b;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.hero-grid-pattern {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(11, 79, 63, 0.1) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.rainbow-stripe {
+  background: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #a78bfa 28%,
+    #f472b6 54%,
+    #fbbf24 78%,
+    #34d399 100%
+  );
+}
+
+.dial-shadow {
+  box-shadow:
+    0 24px 55px -20px rgba(7, 44, 35, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
