@@ -1,38 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Fraunces", Georgia, ui-serif, serif;
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-mission-950: #072c23;
-  --color-mission-900: #0a3c30;
-  --color-mission-800: #0b4f3f;
-  --color-mission-700: #0f6b55;
-  --color-mission-100: #ddf3ec;
-  --color-mission-50: #f0f9f5;
+  --color-cream: #fbf6ec;
+  --color-paper: #fffdf8;
+  --color-sand: #f0e6d2;
+  --color-ink: #1e1814;
+  --color-walnut: #5d5147;
 
-  --color-hydro-700: #0369a1;
-  --color-hydro-600: #0284c7;
-  --color-hydro-500: #0ea5e9;
-  --color-hydro-100: #dff2fd;
-  --color-hydro-50: #f0f9ff;
-
-  --color-sun-500: #f59e0b;
-  --color-sun-400: #fbbf24;
-  --color-sun-100: #fef3c7;
-
-  --color-brick-600: #b83629;
-  --color-brick-500: #cf4334;
-  --color-brick-50: #fdf2f0;
+  --color-forest: #1e4637;
+  --color-forest-dark: #153328;
+  --color-brick: #b83a2b;
+  --color-brick-dark: #932c20;
+  --color-mustard: #e69d1a;
+  --color-butter: #fff4d6;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #f6faf8;
-    color: #0b201b;
+    background-color: #fbf6ec;
+    color: #1e1814;
   }
 
   h1,
@@ -43,10 +35,28 @@
   }
 }
 
-.hero-grid-pattern {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(11, 79, 63, 0.1) 1px, transparent 0);
-  background-size: 24px 24px;
+.retro-shadow-ink {
+  box-shadow: 6px 6px 0 #1e1814;
+}
+
+.retro-shadow-sm {
+  box-shadow: 4px 4px 0 #1e1814;
+}
+
+.retro-shadow-forest {
+  box-shadow: 5px 5px 0 #1e4637;
+}
+
+.retro-shadow-brick {
+  box-shadow: 5px 5px 0 #b83a2b;
+}
+
+.retro-shadow-mustard {
+  box-shadow: 4px 4px 0 #e69d1a;
+}
+
+.arch-frame {
+  border-radius: 190px 190px 16px 16px;
 }
 
 .rainbow-stripe {
@@ -60,10 +70,9 @@
   );
 }
 
-.dial-shadow {
-  box-shadow:
-    0 24px 55px -20px rgba(7, 44, 35, 0.35),
-    inset 0 2px 0 rgba(255, 255, 255, 0.25);
+.stucco-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgba(30, 24, 20, 0.08) 1px, transparent 0);
+  background-size: 26px 26px;
 }
 
 @media (prefers-reduced-motion: reduce) {

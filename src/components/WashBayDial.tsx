@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Droplets, RotateCw, Sparkles, Timer } from 'lucide-react';
+import { Droplets, Sparkles, Timer } from 'lucide-react';
 import { WASH_STEPS, type WashStep } from '../data/business';
 
 function formatSeconds(totalSeconds: number) {
@@ -24,277 +24,181 @@ export function WashBayDial() {
   return (
     <section
       id="wash-guide"
-      className="scroll-mt-24 py-16 sm:py-24 bg-white border-y border-mission-800/10"
+      className="scroll-mt-24 py-16 sm:py-24 bg-sand border-y-2 border-ink"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-hydro-50 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-hydro-700 ring-1 ring-inset ring-hydro-600/20">
-              <RotateCw className="h-3.5 w-3.5" />
-              Interactive Bay Dial
-            </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-mission-950 leading-[1.08]">
-              Inside every bay: 8-step rotary selector
+            <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-brick">
+              Bilingual Wall Guide · EN / ES
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-[48px] font-extrabold tracking-[-0.025em] text-ink leading-[1.04]">
+              8 steps around the <em className="text-brick italic">blue dial.</em>
             </h2>
-            <p className="mt-3 text-[16px] sm:text-[17px] text-mission-950/70 leading-relaxed">
-              Tap any setting on the dial—modeled right after our bilingual English &amp; Spanish
-              bay wall menu—to see how to pace your wash from tire cleaner to spot-free rinse.
+            <p className="mt-3 text-[16px] text-walnut leading-relaxed">
+              Tap any numbered bay sticker below—matching our English &amp; Spanish stall menu—to
+              preview each cycle and pace your wash time.
             </p>
           </div>
 
           <div
-            className="inline-flex self-start lg:self-auto rounded-2xl bg-mission-50 p-1.5 border border-mission-800/12"
+            className="inline-flex self-start lg:self-auto rounded-full bg-paper p-1.5 border-2 border-ink retro-shadow-sm"
             role="group"
             aria-label="Wash pacing plan"
           >
             <button
               type="button"
               onClick={() => setMode('quick')}
-              className={`rounded-xl px-4 py-2 text-[13.5px] font-bold transition ${
+              className={`rounded-full px-4 py-2 text-[13px] font-bold transition ${
                 mode === 'quick'
-                  ? 'bg-mission-800 text-white shadow-sm'
-                  : 'text-mission-900/70 hover:text-mission-950'
+                  ? 'bg-forest text-paper'
+                  : 'text-ink/75 hover:text-ink'
               }`}
             >
-              Quick Rinse · 5 min
+              Quick Rinse · 5m
             </button>
             <button
               type="button"
               onClick={() => setMode('bonus')}
-              className={`rounded-xl px-4 py-2 text-[13.5px] font-bold transition ${
+              className={`rounded-full px-4 py-2 text-[13px] font-bold transition ${
                 mode === 'bonus'
-                  ? 'bg-mission-800 text-white shadow-sm'
-                  : 'text-mission-900/70 hover:text-mission-950'
+                  ? 'bg-forest text-paper'
+                  : 'text-ink/75 hover:text-ink'
               }`}
             >
-              $5 Bonus · 12 min
+              $5 Bonus · 12m
             </button>
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Dial + Step Strip */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="relative rounded-3xl bg-gradient-to-br from-hydro-700 via-hydro-600 to-mission-800 p-6 sm:p-8 text-white dial-shadow overflow-hidden">
-              <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-              <div className="flex items-center justify-between text-[11.5px] font-bold uppercase tracking-[0.16em] text-white/80 mb-5">
-                <span>IDX Bay Rotary Selector</span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 font-mono tabular-nums">
-                  {active.order} / 8
-                </span>
-              </div>
-
-              {/* Circular interactive dial */}
-              <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[330px] flex items-center justify-center">
-                <div className="absolute inset-3 rounded-full border-2 border-dashed border-white/25" />
-                <div className="absolute inset-11 sm:inset-12 rounded-full bg-mission-950/35 backdrop-blur-sm border border-white/15" />
-
-                {/* Center knob */}
-                <div
-                  className="relative z-10 h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-[#092820] border-[5px] border-white/90 shadow-xl flex flex-col items-center justify-center text-center p-2 transition-transform duration-300"
-                >
-                  <div
-                    className="absolute inset-1 rounded-full border border-white/15 pointer-events-none"
-                    style={{ transform: `rotate(${active.angleDeg}deg)` }}
-                  >
-                    <span className="block mx-auto -mt-1.5 h-3.5 w-3.5 rounded-full bg-sun-400 shadow ring-2 ring-[#092820]" />
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-sky-300">
-                    Step {active.order}
-                  </span>
-                  <span className="font-display font-bold text-[13.5px] sm:text-[15px] leading-tight mt-0.5 text-white">
-                    {active.name}
-                  </span>
-                  <span className="font-mono text-[11px] text-sun-400 mt-1 tabular-nums">
-                    {formatSeconds(allocated)}
-                  </span>
-                </div>
-
-                {/* 8 selectable dial nodes */}
-                {WASH_STEPS.map((step) => {
-                  const rad = ((step.angleDeg - 90) * Math.PI) / 180;
-                  const radiusPct = 43.5;
-                  const left = 50 + Math.cos(rad) * radiusPct;
-                  const top = 50 + Math.sin(rad) * radiusPct;
-                  const isActive = step.id === active.id;
-
-                  return (
-                    <button
-                      key={step.id}
-                      type="button"
-                      onClick={() => setSelectedId(step.id)}
-                      style={{
-                        left: `${left}%`,
-                        top: `${top}%`,
-                        transform: 'translate(-50%, -50%)',
-                        backgroundColor: isActive ? '#FBBF24' : step.swatch,
-                      }}
-                      className={`absolute z-20 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full font-display font-extrabold text-[14px] border-2 transition-all duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-sun-400/70 ${
-                        isActive
-                          ? 'scale-115 text-mission-950 border-white shadow-lg ring-4 ring-sun-400/40'
-                          : 'text-white border-white/80 hover:scale-110 shadow'
-                      }`}
-                      aria-label={`Select step ${step.order}: ${step.name}`}
-                      aria-pressed={isActive}
-                    >
-                      {step.order}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
-                {WASH_STEPS.map((step) => {
-                  const isActive = step.id === active.id;
-                  return (
-                    <button
-                      key={step.id}
-                      type="button"
-                      onClick={() => setSelectedId(step.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
-                        isActive
-                          ? 'bg-sun-400 text-mission-950 shadow-sm'
-                          : 'bg-white/12 text-white hover:bg-white/22'
-                      }`}
-                    >
-                      <span
-                        className="h-2.5 w-2.5 rounded-full ring-1 ring-white/50 shrink-0"
-                        style={{ backgroundColor: step.swatch }}
-                      />
-                      <span>{step.order}. {step.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Bilingual quick wall sign preview strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {WASH_STEPS.slice(0, 8).map((step) => {
-                const isActive = step.id === active.id;
-                const time = mode === 'bonus' ? step.bonusSec : step.quickSec;
-                return (
-                  <button
-                    key={step.id}
-                    type="button"
-                    onClick={() => setSelectedId(step.id)}
-                    className={`text-left rounded-xl p-2.5 border transition ${
-                      isActive
-                        ? 'border-mission-800 bg-mission-50 ring-2 ring-mission-800/15'
-                        : 'border-mission-800/10 bg-[#FAFDFB] hover:border-mission-800/30'
+        {/* 8 Numbered Bay Stickers */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 mb-8">
+          {WASH_STEPS.map((step) => {
+            const isActive = step.id === active.id;
+            const secs = mode === 'bonus' ? step.bonusSec : step.quickSec;
+            return (
+              <button
+                key={step.id}
+                type="button"
+                onClick={() => setSelectedId(step.id)}
+                aria-pressed={isActive}
+                className={`text-left rounded-2xl border-2 border-ink p-4 transition-all duration-150 focus:outline-none focus-visible:ring-4 focus-visible:ring-mustard ${
+                  isActive
+                    ? 'bg-butter retro-shadow-brick -translate-y-0.5'
+                    : 'bg-paper retro-shadow-sm hover:-translate-y-0.5 hover:bg-[#FFF9EB]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium border border-ink ${
+                      isActive ? 'bg-brick text-[#FFF7EB]' : 'bg-ink text-cream'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1">
-                      <span
-                        className="inline-block h-2.5 w-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: step.swatch }}
-                      />
-                      <span className="font-mono text-[10.5px] font-semibold text-mission-950/60 tabular-nums">
-                        {formatSeconds(time)}
+                    0{step.order}
+                  </span>
+                  <span className="font-mono text-[11.5px] font-medium text-forest tabular-nums">
+                    {formatSeconds(secs)}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-display font-bold text-[18px] text-ink leading-tight">
+                  {step.name}
+                </h3>
+                <p className="mt-0.5 text-[12px] italic text-brick truncate">{step.spanish}</p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Detail Ticket + Real Bay Wall Photo */}
+        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+          <article className="lg:col-span-7 rounded-[20px] border-2 border-ink bg-paper retro-shadow-ink overflow-hidden flex flex-col">
+            <div
+              className="px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-[#FFF7EB]/45 text-[#FFF7EB]"
+              style={{ backgroundColor: active.swatch }}
+            >
+              <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em]">
+                <Droplets className="h-4 w-4" />
+                Step 0{active.order} · {active.dialLabel}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-paper text-ink px-3 py-1 text-[12px] font-bold border border-ink">
+                <Timer className="h-3.5 w-3.5 text-brick" />
+                <span className="font-mono tabular-nums">{formatSeconds(allocated)}</span>
+              </span>
+            </div>
+
+            <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="font-display text-3xl sm:text-[36px] font-extrabold text-ink leading-tight">
+                  {active.name}
+                </h3>
+                <p className="mt-1 text-[14px] italic font-medium text-brick">
+                  En español: {active.spanish}
+                </p>
+                <p className="mt-4 text-[16px] text-ink/82 leading-relaxed">{active.summary}</p>
+
+                <div className="mt-5 grid sm:grid-cols-2 gap-3.5">
+                  <div className="rounded-xl border-2 border-ink/15 bg-cream p-3.5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-walnut">
+                      Tool Used
+                    </p>
+                    <p className="mt-1 text-[15px] font-bold text-ink">{active.tool}</p>
+                  </div>
+                  <div className="rounded-xl border-2 border-ink/15 bg-cream p-3.5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-walnut">
+                      Share of {mode === 'bonus' ? '12-Min Bonus' : '5-Min Rinse'}
+                    </p>
+                    <div className="mt-2 flex items-center gap-2.5">
+                      <div className="h-2.5 flex-1 rounded-full bg-sand border border-ink/20 overflow-hidden">
+                        <div
+                          className="h-full transition-all duration-300"
+                          style={{
+                            width: `${
+                              allocated === 0
+                                ? 0
+                                : Math.max(8, Math.round((allocated / totalSec) * 100))
+                            }%`,
+                            backgroundColor: active.swatch,
+                          }}
+                        />
+                      </div>
+                      <span className="font-mono text-[12px] font-medium text-ink tabular-nums">
+                        {allocated === 0 ? '0%' : `${Math.round((allocated / totalSec) * 100)}%`}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[12.5px] font-bold text-mission-950 leading-tight">
-                      {step.name}
-                    </p>
-                    <p className="text-[11px] text-mission-950/55 truncate">{step.spanish}</p>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Active step detail + real bay wall photo */}
-          <div className="lg:col-span-6 space-y-6">
-            <article
-              className="rounded-3xl border border-mission-800/12 p-6 sm:p-8 shadow-sm transition-colors duration-300"
-              style={{ backgroundColor: active.swatchSoft }}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span
-                  className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[12px] font-bold uppercase tracking-[0.1em] text-white"
-                  style={{ backgroundColor: active.swatch }}
-                >
-                  <Droplets className="h-3.5 w-3.5" />
-                  Step {active.order} · {active.dialLabel}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12.5px] font-semibold text-mission-950 border border-mission-800/10">
-                  <Timer className="h-3.5 w-3.5 text-hydro-600" />
-                  Suggested: <span className="font-mono tabular-nums">{formatSeconds(allocated)}</span>
-                </span>
-              </div>
-
-              <h3 className="mt-4 font-display text-3xl sm:text-[34px] font-extrabold tracking-tight text-mission-950">
-                {active.name}
-              </h3>
-              <p className="mt-1 text-[14px] font-semibold text-mission-950/60 italic">
-                En español: {active.spanish}
-              </p>
-
-              <p className="mt-4 text-[16px] text-mission-950/85 leading-relaxed">
-                {active.summary}
-              </p>
-
-              <div className="mt-5 grid sm:grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-white/90 p-4 border border-mission-800/10">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-mission-950/50">
-                    Equipment Used
-                  </p>
-                  <p className="mt-1 text-[14.5px] font-bold text-mission-950">{active.tool}</p>
-                </div>
-                <div className="rounded-2xl bg-white/90 p-4 border border-mission-800/10">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-mission-950/50">
-                    Session Share ({mode === 'bonus' ? '12 min' : '5 min'})
-                  </p>
-                  <div className="mt-1.5 flex items-center gap-2.5">
-                    <div className="h-2.5 flex-1 rounded-full bg-mission-100 overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all duration-300"
-                        style={{
-                          width: `${allocated === 0 ? 0 : Math.max(8, Math.round((allocated / totalSec) * 100))}%`,
-                          backgroundColor: active.swatch,
-                        }}
-                      />
-                    </div>
-                    <span className="font-mono text-[12px] font-semibold text-mission-950 tabular-nums">
-                      {allocated === 0 ? '0%' : `${Math.round((allocated / totalSec) * 100)}%`}
-                    </span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 rounded-2xl bg-white p-4 border border-mission-800/10 flex gap-3 items-start">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sun-100 text-amber-700">
+              <div className="mt-5 rounded-xl border-2 border-ink bg-butter px-4 py-3.5 flex gap-3 items-start">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink bg-mustard text-ink">
                   <Sparkles className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-amber-800">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink">
                     Bay Tip
                   </p>
-                  <p className="mt-0.5 text-[14px] text-mission-950/80 leading-relaxed">
-                    {active.tip}
-                  </p>
+                  <p className="mt-0.5 text-[14px] text-ink/85 leading-relaxed">{active.tip}</p>
                 </div>
               </div>
-            </article>
+            </div>
+          </article>
 
-            {/* Real bay wall menu photo */}
-            <figure className="overflow-hidden rounded-3xl border border-mission-800/12 bg-mission-950 shadow-sm">
-              <div className="aspect-[16/9] overflow-hidden">
-                <img
-                  src="./assets/wash-menu-board.jpg"
-                  alt="Actual wash bay wall at Great Mission Car Wash showing the Big Time meter box and bilingual Washing Instructions board."
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-[12.5px] text-white/85">
-                <span className="font-medium">
-                  Actual bay wall menu &amp; Big Time meter box on W. Mission Blvd
-                </span>
-                <span className="text-white/60">Photo: Great Mission Car Wash · Yelp</span>
-              </figcaption>
-            </figure>
-          </div>
+          <figure className="lg:col-span-5 rounded-[20px] border-2 border-ink bg-paper retro-shadow-forest overflow-hidden flex flex-col">
+            <div className="aspect-[16/10] lg:aspect-auto lg:flex-1 overflow-hidden">
+              <img
+                src="./assets/wash-menu-board.jpg"
+                alt="Actual wash bay wall at Great Mission Car Wash showing the Big Time meter box and bilingual Washing Instructions board."
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="border-t-2 border-ink bg-paper px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-[12px]">
+              <span className="font-display font-bold text-[14px] text-ink">
+                Actual stall menu &amp; Big Time meter
+              </span>
+              <span className="text-walnut">Great Mission · Yelp</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

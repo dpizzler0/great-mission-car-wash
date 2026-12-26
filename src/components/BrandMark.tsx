@@ -11,32 +11,25 @@ export function BrandMark({ className = 'h-9 w-9' }: BrandMarkProps) {
       className={className}
       aria-hidden="true"
     >
-      <rect width="44" height="44" rx="12" fill="#0B4F3F" />
       <path
-        d="M9 28C9 19.7157 14.8203 13 22 13C29.1797 13 35 19.7157 35 28"
-        stroke="#FFFFFF"
+        d="M4 22C4 12.0589 12.0589 4 22 4C31.9411 4 40 12.0589 40 22V36C40 38.2091 38.2091 40 36 40H8C5.79086 40 4 38.2091 4 36V22Z"
+        fill="#1E4637"
+        stroke="#1E1814"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M11 26C11 19.3726 15.9249 14 22 14C28.0751 14 33 19.3726 33 26"
+        stroke="#FFFDF8"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M11 30C14.5 27.6 18 27.6 21.5 30C25 32.4 28.5 32.4 32.5 30"
+        stroke="#E69D1A"
         strokeWidth="2.6"
         strokeLinecap="round"
-        strokeOpacity="0.9"
       />
-      <path
-        d="M11 29.5C14.2 26.8 17.5 26.8 20.7 29.5C23.9 32.2 27.2 32.2 30.4 29.5C31.6 28.5 32.8 27.9 34 27.8"
-        stroke="#38BDF8"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-      />
-      <path
-        d="M14 34C16.8 32.1 19.6 32.1 22.4 34C25.2 35.9 28 35.9 30.8 34"
-        stroke="#0EA5E9"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeOpacity="0.75"
-      />
-      <circle cx="22" cy="19.5" r="3" fill="#FBBF24" />
-      <path
-        d="M32.5 11.5L33.4 13.6L35.5 14.5L33.4 15.4L32.5 17.5L31.6 15.4L29.5 14.5L31.6 13.6L32.5 11.5Z"
-        fill="#FDE047"
-      />
+      <circle cx="22" cy="21" r="3" fill="#B83A2B" stroke="#FFFDF8" strokeWidth="1.2" />
     </svg>
   );
 }
